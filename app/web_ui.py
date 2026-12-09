@@ -1,4 +1,4 @@
-"""닐슨의 사용성 휴리스틱 10원칙을 반영한 전용 한글 웹 화면(`GET /`) 생성기.
+"""닐슨의 사용성 휴리스틱 10원칙 + 모던 라이트 클린 옵스 대시보드(시안 2)를 반영한 전용 한글 웹 화면(`GET /`) 생성기.
 
 외부 CDN이나 추가 패키지 없이 자체 HTML/CSS/JS만으로 즉시 렌더링되며,
 기존 FastAPI 엔드포인트(`/families`, `/notify`, `/notifications`, `/health`)를 그대로 호출한다.
@@ -8,192 +8,206 @@ from __future__ import annotations
 
 
 def render_easy_web_ui_html() -> str:
-    """초등학생·비전공자·면접관도 10초 안에 이해하고 체험할 수 있는 한글 웹 UI를 반환한다."""
+    """초등학생·비전공자·면접관도 10초 안에 이해하고 체험할 수 있는 모던 라이트 옵스 한글 웹 UI를 반환한다."""
     return r"""<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>병원택시 가족 알림 체험관 — 무료 시험판</title>
+  <title>병원택시 가족 알림 체험관 — 모던 라이트 옵스 콘솔</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --border: #dce4f0;
-      --border-strong: #bfd0e6;
+      --bg-app: #f8fafc;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --primary-border: #bfdbfe;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --ink: #0f172a;
+      --ink-hover: #1e293b;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-dark: #065f46;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
       --amber: #d97706;
-      --amber-hover: #b45309;
       --amber-soft: #fffbeb;
       --amber-border: #fde68a;
-      --green: #15803d;
-      --green-soft: #dcfce7;
-      --green-border: #86efac;
-      --red: #b91c1c;
-      --red-hover: #991b1b;
-      --red-soft: #fee2e2;
-      --red-border: #fca5a5;
-      --gray-badge-bg: #f1f5f9;
-      --gray-badge-text: #475569;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --rose: #e11d48;
+      --rose-hover: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --font-sans: "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", "D2Coding", ui-monospace, SFMono-Regular, monospace;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--bg-app);
       color: var(--text);
-      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    .page-wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 20px 56px;
+    .app-layout {
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr);
+      min-height: 100vh;
     }
 
-    /* 상단 헤더 */
-    .hero {
-      background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
-    }
-
-    .hero-top {
+    /* 좌측 슬림 사이드바 (Stripe · shadcn/ui 스타일) */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: flex-start;
       gap: 16px;
-      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
     }
 
-    .hero-title-row {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      padding: 4px 8px 14px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero h1 {
-      margin: 0;
-      font-size: 24px;
-      line-height: 1.3;
-      color: #0f2957;
-      letter-spacing: -0.02em;
-    }
-
-    .free-pill {
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid var(--green-border);
-      font-size: 12.5px;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 13px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-item.active {
+      background: var(--bg-subtle);
+      color: var(--text);
       font-weight: 700;
     }
 
-    .hero-subtitle {
-      margin: 8px 0 0;
-      color: var(--text-muted);
-      font-size: 15px;
+    .nav-item:hover:not(.active) {
+      background: #f8fafc;
+      color: var(--text);
     }
 
-    .docs-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .docs-link-btn:hover {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* 상태 요약 카드 3개 (원칙 1: 시스템 상태 가시성) */
-    .status-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .stat-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 16px;
+    .nav-left {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
     }
 
-    .stat-label {
-      font-size: 13px;
-      color: var(--text-subtle);
-      font-weight: 600;
+    .nav-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
     }
 
-    .stat-value {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 2px;
+    .sidebar-status {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .stat-sub {
-      font-size: 12px;
-      color: var(--text-subtle);
-      margin-top: 2px;
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald-dark);
     }
 
     .status-dot {
       display: inline-block;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
-      margin-right: 6px;
-      vertical-align: middle;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+      flex-shrink: 0;
     }
 
     .status-dot.offline {
@@ -201,206 +215,94 @@ def render_easy_web_ui_html() -> str:
       box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.18);
     }
 
-    /* 4단계 체험 체크리스트 (원칙 7: 유연성과 효율성) */
-    .guide-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
+    .status-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
-    .guide-head {
+    /* 메인 워크스페이스 */
+    .main {
+      padding: 18px 28px 40px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .guide-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f2957;
-      margin: 0;
-    }
-
-    .guide-progress-text {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .guide-progress-text.all-done {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    .checklist {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .check-step {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.18s ease;
-      font-family: inherit;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 1240px;
       width: 100%;
     }
 
-    .check-step:hover {
-      border-color: var(--primary-border);
-      background: var(--primary-soft);
-    }
-
-    .check-step.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
-    }
-
-    .check-step.done {
-      border-color: var(--green-border);
-      background: #f0fdf4;
-    }
-
-    .step-circle {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .check-step.active .step-circle {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .check-step.done .step-circle {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .step-text-main {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .step-text-sub {
-      display: block;
-      font-size: 12px;
-      color: var(--text-subtle);
-      margin-top: 2px;
-      line-height: 1.3;
-    }
-
-    /* 메인 2컬럼 레이아웃 */
-    .main-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    .col-stack {
+    .page-header {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-md);
+    .page-header h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .section-badge {
+    .free-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 3px 10px;
       border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12.5px;
-      font-weight: 800;
-      margin-bottom: 8px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 11.5px;
+      font-weight: 700;
     }
 
-    .card h2 {
-      margin: 0;
-      font-size: 19px;
-      color: #0f172a;
-      line-height: 1.35;
+    .page-sub {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
     }
 
-    .card-desc {
-      margin: 6px 0 16px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* 빠른 예시 버튼 바 (원칙 5 & 7) */
-    .quick-fill-bar {
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      background: var(--surface-soft);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      margin-bottom: 16px;
     }
 
-    .quick-fill-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-right: 2px;
-    }
-
-    /* 버튼 공통 스타일 (원칙 4: 일관성과 표준) */
+    /* 버튼 공통 (원칙 4: 일관성과 표준) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
+      padding: 8px 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      padding: 10px 16px;
-      font-size: 14.5px;
-      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s ease;
+      text-decoration: none;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.14s ease;
       line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
     }
 
     .btn:disabled {
@@ -409,244 +311,486 @@ def render_easy_web_ui_html() -> str:
     }
 
     .btn-sm {
-      padding: 7px 12px;
-      font-size: 13px;
+      padding: 5px 10px;
+      font-size: 12px;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: var(--ink);
+      border-color: var(--ink);
       color: #ffffff;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
+      background: var(--ink-hover);
+      border-color: var(--ink-hover);
     }
 
     .btn-secondary {
       background: #ffffff;
-      color: var(--text);
       border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--surface-soft);
-      border-color: #94a3b8;
+      color: var(--text);
     }
 
     .btn-chip {
-      background: #ffffff;
-      color: var(--primary);
-      border-color: var(--primary-border);
-      padding: 6px 11px;
-      font-size: 13px;
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue);
+      padding: 5px 10px;
+      font-size: 12px;
     }
 
     .btn-chip:hover:not(:disabled) {
-      background: var(--primary-soft);
-      border-color: var(--primary);
+      background: #dbeafe;
+      border-color: var(--blue);
     }
 
     .btn-danger-outline {
-      background: #ffffff;
-      color: var(--red);
-      border-color: var(--red-border);
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
     }
 
     .btn-danger-outline:hover:not(:disabled) {
-      background: var(--red-soft);
-      border-color: var(--red);
+      background: #ffe4e6;
+      border-color: #fb7185;
     }
 
     .btn-danger {
-      background: var(--red);
+      background: var(--rose);
+      border-color: var(--rose);
       color: #ffffff;
     }
 
     .btn-danger:hover:not(:disabled) {
-      background: var(--red-hover);
+      background: var(--rose-hover);
+      border-color: var(--rose-hover);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-dark);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: #d1fae5;
+      border-color: var(--emerald);
+    }
+
+    /* 상단 KPI 4카드 (원칙 1: 시스템 상태 가시성) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .kpi-badge.ok { background: var(--emerald-soft); color: var(--emerald); }
+    .kpi-badge.blue { background: var(--blue-soft); color: var(--blue); }
+    .kpi-badge.amber { background: var(--amber-soft); color: var(--amber); }
+    .kpi-badge.rose { background: var(--rose-soft); color: var(--rose); }
+
+    .kpi-num {
+      margin-top: 6px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .kpi-foot {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* 1분 따라 해 보기 4단계 체크리스트 (원칙 7: 유연성과 효율성) */
+    .guide-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .guide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .guide-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .guide-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .guide-progress-text.all-done {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-dark);
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .check-step {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .check-step:hover {
+      border-color: var(--blue-border);
+      background: var(--blue-soft);
+    }
+
+    .check-step.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.10);
+    }
+
+    .check-step.done {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+
+    .step-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .check-step.active .step-circle {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .check-step.done .step-circle {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .step-text-main {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .step-text-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    /* 메인 2컬럼 레이아웃 */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .card-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .endpoint-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* 빠른 예시 버튼 바 (원칙 5 & 7) */
+    .quick-fill-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 11px;
+      margin-bottom: 13px;
+    }
+
+    .quick-fill-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     /* 폼 요소 */
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .field label {
       display: block;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
+      margin-bottom: 5px;
+      color: var(--text-secondary);
     }
 
     .input-text {
       width: 100%;
-      padding: 11px 13px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-strong);
-      font-size: 15px;
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
       font-family: inherit;
       color: var(--text);
       background: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .input-text.mono {
+      font-family: var(--font-mono);
     }
 
     .input-text:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     .input-text:disabled {
-      background: #f1f5f9;
+      background: var(--bg-subtle);
       color: #94a3b8;
       cursor: not-allowed;
     }
 
-    .input-text.is-valid {
-      border-color: #22c55e;
-    }
-
-    .input-text.is-invalid {
-      border-color: #ef4444;
-    }
+    .input-text.is-valid { border-color: var(--emerald); }
+    .input-text.is-invalid { border-color: var(--rose); }
 
     .field-hint {
-      margin-top: 5px;
-      font-size: 13px;
-      color: var(--text-subtle);
-      min-height: 20px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-height: 18px;
     }
 
-    .field-hint.ok {
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    .field-hint.warn {
-      color: var(--red);
-      font-weight: 600;
-    }
+    .field-hint.ok { color: var(--emerald-dark); font-weight: 600; }
+    .field-hint.warn { color: var(--rose); font-weight: 600; }
 
     /* 동의 여부 선택 카드 */
     .consent-choice-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 9px;
     }
 
     .choice-card {
-      position: relative;
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      padding: 11px 12px;
-      border: 1.5px solid var(--border);
+      gap: 8px;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      background: var(--surface-soft);
+      background: #f8fafc;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
 
-    .choice-card:hover {
-      border-color: var(--primary-border);
-    }
+    .choice-card:hover { border-color: var(--border-strong); }
 
     .choice-card.selected-yes {
-      border-color: var(--green);
-      background: #f0fdf4;
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
     }
 
     .choice-card.selected-no {
       border-color: #64748b;
-      background: #f1f5f9;
+      background: var(--bg-subtle);
     }
 
     .choice-card input[type="radio"] {
       margin-top: 3px;
-      accent-color: var(--primary);
-      width: 16px;
-      height: 16px;
+      accent-color: var(--emerald);
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
     }
 
     .choice-title {
       display: block;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text);
     }
 
     .choice-sub {
       display: block;
-      font-size: 12.5px;
-      color: var(--text-muted);
+      font-size: 11.5px;
+      color: var(--text-secondary);
       margin-top: 2px;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .form-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       flex-wrap: wrap;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     /* 인라인 피드백·오류 복구 박스 (원칙 1 & 9) */
     .inline-feedback {
       display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
+      margin-top: 11px;
+      padding: 11px 13px;
       border-radius: var(--radius-md);
-      font-size: 14px;
-      line-height: 1.55;
+      font-size: 13px;
+      line-height: 1.5;
     }
 
-    .inline-feedback.show {
-      display: block;
-    }
+    .inline-feedback.show { display: block; }
 
     .inline-feedback.success {
-      background: #f0fdf4;
-      border: 1px solid var(--green-border);
-      color: #14532d;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-dark);
     }
 
     .inline-feedback.info {
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
       color: #1e3a8a;
     }
 
     .inline-feedback.error {
-      background: #fef2f2;
-      border: 1px solid var(--red-border);
-      color: #7f1d1d;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #881337;
     }
 
-    .feedback-title {
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
+    .feedback-title { font-weight: 800; margin-bottom: 2px; }
+    .feedback-fix { margin-top: 5px; font-size: 12.5px; }
+    .feedback-actions { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .feedback-fix {
-      margin-top: 6px;
-      font-size: 13.5px;
-    }
-
-    .feedback-actions {
-      margin-top: 8px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* 등록된 가족 목록 (원칙 6: 회상보다 인식) */
+    /* 가족 목록 영역 (원칙 6: 회상보다 인식) */
     .divider {
       height: 1px;
       background: var(--border);
-      margin: 20px 0 16px;
+      margin: 16px 0 13px;
     }
 
     .subhead-row {
@@ -654,236 +798,278 @@ def render_easy_web_ui_html() -> str:
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .subhead-row h3 {
       margin: 0;
-      font-size: 16px;
+      font-size: 14.5px;
+      font-weight: 800;
       color: var(--text);
     }
 
     .family-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .family-item {
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 15px;
-      background: var(--surface-soft);
-      transition: all 0.2s ease;
+      padding: 12px 14px;
+      background: #f8fafc;
+      transition: border-color 0.16s ease, background 0.16s ease;
     }
 
     .family-item.highlight {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+      border-color: var(--blue);
+      background: #f8fbff;
     }
 
-    .family-top {
+    .family-row-main {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .family-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .family-name-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .family-name {
-      font-size: 16.5px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
+    }
+
+    .family-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
     /* 상태 배지 (원칙 4: 일관성과 표준) */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
+      gap: 4px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .badge-consented {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid var(--green-border);
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
     }
 
     .badge-pending {
-      background: var(--gray-badge-bg);
-      color: var(--gray-badge-text);
-      border: 1px solid #cbd5e1;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
     }
 
     .badge-revoked {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid var(--red-border);
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid var(--rose-border);
     }
 
     .badge-hospital {
-      background: #dbeafe;
-      color: #1e40af;
+      background: var(--blue-soft);
+      color: var(--blue);
     }
 
     .badge-home {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .family-meta {
-      margin-top: 6px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-    }
-
-    .family-actions {
-      margin-top: 10px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      background: var(--amber-soft);
+      color: var(--amber);
     }
 
     .inline-panel {
       margin-top: 10px;
-      padding: 12px 13px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
       background: #ffffff;
       border: 1px solid var(--border-strong);
     }
 
     .inline-panel.danger {
-      border-color: var(--red-border);
-      background: #fff5f5;
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
     }
 
     .inline-panel-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
-      margin: 0 0 6px;
+      margin: 0 0 5px;
     }
 
     .inline-panel p {
-      margin: 0 0 10px;
-      font-size: 13px;
-      color: var(--text-muted);
+      margin: 0 0 9px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
     }
 
-    /* 2단계: 할머니 택시 호출 큰 버튼 */
+    /* 2단계: 할머니 택시 호출 (Toss 스타일 깔끔한 액션 타일) */
     .recipient-preview {
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      background: var(--surface-soft);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      font-size: 14px;
-      margin-bottom: 14px;
-      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 11px;
+      color: var(--text-secondary);
     }
 
     .recipient-preview.ready {
-      background: #f0fdf4;
-      border-color: var(--green-border);
-      color: #14532d;
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-dark);
     }
 
     .taxi-btn-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 10px;
+      gap: 10px;
+      margin-top: 8px;
     }
 
     .taxi-big-btn {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 20px 14px;
-      border-radius: 14px;
-      border: 2px solid transparent;
+      gap: 11px;
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
       cursor: pointer;
       font-family: inherit;
+      text-align: left;
       transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
-      text-align: center;
     }
 
     .taxi-big-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
-    }
-
-    .taxi-big-btn:active:not(:disabled) {
-      transform: translateY(0);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
     }
 
     .taxi-big-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.58;
       cursor: not-allowed;
     }
 
     .taxi-big-btn.hospital {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: var(--blue);
       color: #ffffff;
+    }
+
+    .taxi-big-btn.hospital:hover:not(:disabled) {
+      background: var(--blue-hover);
     }
 
     .taxi-big-btn.home {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      background: #ffffff;
+      border-color: #f59e0b;
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.20);
+    }
+
+    .taxi-big-btn.home:hover:not(:disabled) {
+      background: var(--amber-soft);
+    }
+
+    .tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .taxi-big-btn.hospital .tile-icon {
+      background: rgba(255, 255, 255, 0.18);
       color: #ffffff;
     }
 
-    .taxi-emoji {
-      font-size: 28px;
-      line-height: 1;
+    .taxi-big-btn.home .tile-icon {
+      background: var(--amber-soft);
+      color: var(--amber);
     }
 
     .taxi-btn-label {
-      font-size: 17px;
+      display: block;
+      font-size: 14.5px;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .taxi-btn-sub {
-      font-size: 12.5px;
-      opacity: 0.92;
+      display: block;
+      font-size: 11.5px;
+      opacity: 0.85;
+      margin-top: 2px;
       font-weight: 600;
     }
 
-    /* 3단계: 알림 기록 리스트 */
+    /* 3단계: 실시간 알림 타임라인 */
     .log-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: 440px;
+      gap: 9px;
+      max-height: 380px;
       overflow-y: auto;
       padding-right: 2px;
     }
 
     .log-item {
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr);
+      gap: 11px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      background: var(--surface-soft);
+      padding: 11px 13px;
+      background: #f8fafc;
     }
 
     .log-item.newest {
-      border-color: var(--primary-border);
+      border-color: var(--blue-border);
       background: #f8fbff;
     }
+
+    .tl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      background: var(--blue);
+    }
+
+    .tl-dot.amber { background: var(--amber); }
 
     .log-top {
       display: flex;
@@ -891,34 +1077,35 @@ def render_easy_web_ui_html() -> str:
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .log-who {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--text);
     }
 
     .log-time {
-      font-size: 12.5px;
-      color: var(--text-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
     .log-msg {
       margin: 0;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text);
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 9px 11px;
+      padding: 8px 10px;
     }
 
     .log-foot {
-      margin-top: 6px;
-      font-size: 12.5px;
-      color: var(--text-subtle);
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--text-muted);
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
@@ -926,85 +1113,90 @@ def render_easy_web_ui_html() -> str:
 
     .empty-box {
       text-align: center;
-      padding: 26px 16px;
+      padding: 22px 14px;
       border-radius: var(--radius-md);
-      border: 1.5px dashed var(--border-strong);
-      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      background: #f8fafc;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
-    /* 하단 개인정보 보호 & 연락처 수첩 차단 시연 (원칙 10: 도움말과 문서화) */
+    /* 하단 개인정보 보호 & 연락처 수첩 차단 시연 (원칙 10) */
     .privacy-card {
-      margin-top: 18px;
-      background: var(--surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px 22px;
-      box-shadow: var(--shadow-sm);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-xs);
     }
 
     .privacy-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
       align-items: start;
     }
 
     details.privacy-details summary {
       cursor: pointer;
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 800;
-      color: #0f2957;
+      color: var(--text);
       list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 0;
+      padding: 3px 0;
     }
 
-    details.privacy-details summary::-webkit-details-marker {
-      display: none;
-    }
+    details.privacy-details summary::-webkit-details-marker { display: none; }
 
     .summary-hint {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--blue);
     }
 
     .rule-list {
-      margin: 12px 0 0;
+      margin: 10px 0 0;
       padding-left: 18px;
-      color: var(--text-muted);
-      font-size: 14px;
+      color: var(--text-secondary);
+      font-size: 13px;
     }
 
-    .rule-list li {
-      margin-bottom: 6px;
+    .rule-list li { margin-bottom: 5px; }
+
+    .rule-list code,
+    .card-desc code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      padding: 1px 5px;
+      border-radius: 4px;
     }
 
     .block-test-box {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 13px 15px;
     }
 
     .block-test-title {
-      margin: 0 0 6px;
-      font-size: 15px;
+      margin: 0 0 4px;
+      font-size: 14px;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--text);
     }
 
     .block-test-desc {
-      margin: 0 0 12px;
-      font-size: 13.5px;
-      color: var(--text-muted);
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
     }
 
-    /* 하단 고정 토스트 — 최대 2개만 표시해 상단 현황·체크리스트를 가리지 않음 (원칙 1 & 8) */
+    /* 우측 하단 고정 토스트 — 최대 2개 (원칙 1 & 8) */
     .toast-region {
       position: fixed;
       bottom: 20px;
@@ -1022,56 +1214,46 @@ def render_easy_web_ui_html() -> str:
       cursor: pointer;
       background: #0f172a;
       color: #ffffff;
-      border-radius: 12px;
-      padding: 11px 15px;
-      font-size: 13.5px;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
-      border-left: 5px solid #3b82f6;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      border-left: 4px solid #3b82f6;
       animation: toastIn 0.2s ease;
     }
 
-    .toast.success {
-      border-left-color: #22c55e;
-    }
-
-    .toast.error {
-      border-left-color: #ef4444;
-    }
-
-    .toast.info {
-      border-left-color: #f59e0b;
-    }
+    .toast.success { border-left-color: #10b981; }
+    .toast.error { border-left-color: #f43f5e; }
+    .toast.info { border-left-color: #f59e0b; }
 
     @keyframes toastIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 960px) {
-      .main-grid,
-      .privacy-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 1080px) {
+      .app-layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 16px;
       }
-      .checklist {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .status-strip {
-        grid-template-columns: 1fr;
-      }
+      .nav-section-title,
+      .sidebar-status { display: none; }
+      .nav-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .brand { border-bottom: none; padding-bottom: 6px; }
+      .main { padding: 16px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-grid, .privacy-grid { grid-template-columns: 1fr; }
+      .checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 560px) {
-      .page-wrap {
-        padding: 12px 12px 44px;
-      }
-      .checklist,
-      .consent-choice-grid,
-      .taxi-btn-grid {
+    @media (max-width: 600px) {
+      .kpi-grid, .checklist, .consent-choice-grid, .taxi-btn-grid {
         grid-template-columns: 1fr;
-      }
-      .hero h1 {
-        font-size: 20px;
       }
     }
   </style>
@@ -1079,278 +1261,382 @@ def render_easy_web_ui_html() -> str:
 <body>
   <div id="toast-region" class="toast-region" aria-live="polite"></div>
 
-  <div class="page-wrap">
-    <!-- 상단 헤더 & 실시간 요약 (원칙 1, 2, 7) -->
-    <header class="hero">
-      <div class="hero-top">
-        <div>
-          <div class="hero-title-row">
-            <h1>🚕 병원택시 가족 알림 체험관</h1>
-            <span class="free-pill">무료 모의 발송 · 실제 문자 안 나감</span>
+  <div class="app-layout">
+    <!-- 좌측 슬림 사이드바 -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <rect x="3" y="4" width="18" height="6" rx="2"></rect>
+              <rect x="3" y="14" width="18" height="6" rx="2"></rect>
+              <circle cx="7" cy="7" r="1" fill="#34d399" stroke="none"></circle>
+              <circle cx="7" cy="17" r="1" fill="#60a5fa" stroke="none"></circle>
+            </svg>
+          </span>
+          <div>
+            <div class="brand-name">병원택시 알림 서버</div>
+            <div class="brand-sub">taxi-family-alert</div>
           </div>
-          <p class="hero-subtitle">
+        </div>
+
+        <div class="nav-section-title">운영 메뉴</div>
+        <nav class="nav-list" aria-label="화면 바로가기">
+          <a class="nav-item active" href="#top">
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+              운영 대시보드
+            </span>
+          </a>
+          <a class="nav-item" href="#section-family">
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+              가족 동의 관리
+            </span>
+            <span class="nav-pill" id="nav-family-count">0</span>
+          </a>
+          <a class="nav-item" href="#section-taxi">
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              택시 호출 시험
+            </span>
+          </a>
+          <a class="nav-item" href="#section-logs">
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+              보낸 가짜 알림 기록
+            </span>
+            <span class="nav-pill" id="nav-log-count">0</span>
+          </a>
+        </nav>
+
+        <div class="nav-section-title">보안 및 API</div>
+        <nav class="nav-list">
+          <a class="nav-item" href="#section-privacy">
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"></path></svg>
+              개인정보 422 차단
+            </span>
+            <span class="kpi-badge rose">ON</span>
+          </a>
+          <a class="nav-item" href="/docs" title="개발자·면접관용 API 명세 및 테스트 화면으로 이동">
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              개발자 API (/docs)
+            </span>
+            <span style="font-size:11px; color:#94a3b8;">↗</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-status">
+        <div class="status-line">
+          <span class="status-dot" id="server-dot"></span>
+          <span id="server-text">확인 중...</span>
+        </div>
+        <div class="status-meta">
+          FastAPI · SQLite<br>
+          로컬 무료 모의 발송 모드<br>
+          실제 문자 미발송 · 요금 0원
+        </div>
+      </div>
+    </aside>
+
+    <!-- 메인 워크스페이스 -->
+    <main class="main" id="top">
+      <header class="page-header">
+        <div>
+          <h1>
+            병원택시 가족 알림 체험관
+            <span class="free-pill">● 무료 모의 발송 · 실제 문자 안 나감</span>
+          </h1>
+          <p class="page-sub">
             할머니가 병원 택시를 부르면 <strong>미리 동의한 가족에게만</strong> 알림이 가는 흐름을 클릭만으로 쉽게 체험해 보세요.
           </p>
         </div>
-        <a href="/docs" class="docs-link-btn" title="개발자·면접관용 API 명세 및 테스트 화면으로 이동">
-          ⚙️ 개발자용 API 문서 (/docs) →
-        </a>
-      </div>
-
-      <div class="status-strip" aria-label="실시간 서버 현황">
-        <div class="stat-card">
-          <div>
-            <div class="stat-label">서버 상태</div>
-            <div class="stat-value" id="stat-server">
-              <span class="status-dot" id="server-dot"></span><span id="server-text">확인 중...</span>
-            </div>
-            <div class="stat-sub">로컬 무료 모의 발송 모드</div>
-          </div>
+        <div class="header-actions">
+          <a href="#section-privacy" class="btn btn-danger-outline">개인정보 422 차단 시험</a>
+          <a href="/docs" class="btn" title="개발자·면접관용 API 명세 및 테스트 화면으로 이동">개발자용 API 문서 (/docs) ↗</a>
         </div>
-        <div class="stat-card">
-          <div>
-            <div class="stat-label">지금 알림 받는 가족</div>
-            <div class="stat-value"><span id="stat-consented">0</span>명</div>
-            <div class="stat-sub" id="stat-total-families">전체 등록 0명</div>
+      </header>
+
+      <!-- 상단 KPI 4카드 -->
+      <section class="kpi-grid" aria-label="실시간 서버 현황">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span>서버 상태</span>
+            <span class="kpi-badge ok" id="kpi-health-badge">GET /health</span>
           </div>
-        </div>
-        <div class="stat-card">
-          <div>
-            <div class="stat-label">보낸 가짜 알림</div>
-            <div class="stat-value"><span id="stat-logs">0</span>건</div>
-            <div class="stat-sub">실제 요금 0원 · 기록만 저장</div>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- 1분 따라 해 보기 4단계 체크리스트 (원칙 1, 7) -->
-    <section class="guide-bar" aria-label="1분 따라 해 보기 체크리스트">
-      <div class="guide-head">
-        <h2 class="guide-title">🧭 1분 따라 해 보기 — 아래 4단계를 순서대로 눌러 보세요</h2>
-        <span class="guide-progress-text" id="guide-progress-text">0 / 4 완료</span>
-      </div>
-      <div class="checklist">
-        <button type="button" class="check-step active" id="check-step-1" data-scroll-target="section-family">
-          <span class="step-circle" id="step-icon-1">1</span>
-          <span>
-            <span class="step-text-main">가족 등록 (동의)</span>
-            <span class="step-text-sub">예시 버튼으로 가짜 번호 등록</span>
-          </span>
-        </button>
-        <button type="button" class="check-step" id="check-step-2" data-scroll-target="section-taxi">
-          <span class="step-circle" id="step-icon-2">2</span>
-          <span>
-            <span class="step-text-main">택시 호출 시험</span>
-            <span class="step-text-sub">병원 갈 때 / 집에 올 때 클릭</span>
-          </span>
-        </button>
-        <button type="button" class="check-step" id="check-step-3" data-scroll-target="family-list-anchor">
-          <span class="step-circle" id="step-icon-3">3</span>
-          <span>
-            <span class="step-text-main">동의 취소 (번호 삭제)</span>
-            <span class="step-text-sub">가족 카드에서 번호 즉시 삭제</span>
-          </span>
-        </button>
-        <button type="button" class="check-step" id="check-step-4" data-scroll-target="section-taxi">
-          <span class="step-circle" id="step-icon-4">4</span>
-          <span>
-            <span class="step-text-main">취소 후 다시 호출</span>
-            <span class="step-text-sub">알림이 안 가는 것(0건) 확인</span>
-          </span>
-        </button>
-      </div>
-    </section>
-
-    <!-- 메인 3단계 영역 -->
-    <main class="main-grid">
-      <!-- 왼쪽 열: 1단계 가족 등록 및 동의 관리 -->
-      <section class="card" id="section-family">
-        <span class="section-badge">1단계 · 가족 화면</span>
-        <h2>가족 등록·동의 관리</h2>
-        <p class="card-desc">
-          알림을 받고 싶은 가족 본인이 직접 호칭과 번호를 등록합니다. <strong>동의하지 않으면 번호를 저장하지 않아요.</strong>
-        </p>
-
-        <!-- 원클릭 예시 채우기 (원칙 5 & 7) -->
-        <div class="quick-fill-bar">
-          <span class="quick-fill-label">빠른 예시 채우기:</span>
-          <button type="button" class="btn btn-chip" id="btn-fill-daughter">
-            ✨ 둘째 딸(동의) 넣기
-          </button>
-          <button type="button" class="btn btn-chip" id="btn-fill-neighbor">
-            ✨ 이웃(미동의) 넣기
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-form">
-            입력 초기화
-          </button>
+          <div class="kpi-num" id="kpi-server-text">확인 중...</div>
+          <div class="kpi-foot">로컬 무료 모의 발송 모드</div>
         </div>
 
-        <form id="family-form" novalidate>
-          <div class="field">
-            <label for="input-name">가족 호칭</label>
-            <input
-              type="text"
-              id="input-name"
-              class="input-text"
-              maxlength="30"
-              placeholder="예: 둘째 딸, 큰아들"
-              autocomplete="off"
-            >
-            <div class="field-hint" id="hint-name">누구에게 알림을 보내는지 알아보기 쉬운 이름을 적어 주세요.</div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span>지금 알림 받는 가족</span>
+            <span class="kpi-badge blue">CONSENTED</span>
           </div>
-
-          <div class="field">
-            <label>알림 받기 동의 여부</label>
-            <div class="consent-choice-grid">
-              <label class="choice-card selected-yes" id="card-consent-yes">
-                <input type="radio" name="consent" value="true" id="radio-consent-yes" checked>
-                <span>
-                  <span class="choice-title">알림 받기에 동의</span>
-                  <span class="choice-sub">휴대폰 번호를 저장하고 알림을 받아요</span>
-                </span>
-              </label>
-              <label class="choice-card" id="card-consent-no">
-                <input type="radio" name="consent" value="false" id="radio-consent-no">
-                <span>
-                  <span class="choice-title">동의 없이 이름만</span>
-                  <span class="choice-sub">번호를 저장하지 않고 알림도 안 가요</span>
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <div class="field" id="phone-field-wrap">
-            <label for="input-phone">휴대폰 번호 (시험용 가짜 번호 권장)</label>
-            <input
-              type="tel"
-              id="input-phone"
-              class="input-text"
-              maxlength="13"
-              inputmode="numeric"
-              placeholder="예: 010-0000-0001"
-              autocomplete="off"
-            >
-            <div class="field-hint" id="hint-phone">
-              숫자만 입력해도 하이픈(-)이 자동으로 붙습니다. 시험할 때는 가짜 번호(010-0000-0001)를 써 주세요.
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary" id="btn-submit-family">
-              가족 등록하기
-            </button>
-          </div>
-
-          <!-- 버튼 바로 근처 결과/오류 복구 영역 (원칙 1 & 9) -->
-          <div id="family-feedback" class="inline-feedback" role="status"></div>
-        </form>
-
-        <div class="divider" id="family-list-anchor"></div>
-
-        <div class="subhead-row">
-          <h3>등록된 가족 목록 (<span id="family-list-count">0</span>명)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-families">
-            새로 고침
-          </button>
+          <div class="kpi-num"><span id="stat-consented">0</span>명</div>
+          <div class="kpi-foot" id="stat-total-families">전체 등록 0명</div>
         </div>
 
-        <div id="family-list" class="family-list">
-          <div class="empty-box">등록된 가족을 불러오는 중...</div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span>보낸 가짜 알림</span>
+            <span class="kpi-badge amber">MOCK 0원</span>
+          </div>
+          <div class="kpi-num"><span id="stat-logs">0</span>건</div>
+          <div class="kpi-foot">실제 요금 0원 · 마스킹 저장</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span>연락처 수첩 차단</span>
+            <span class="kpi-badge rose">HTTP 422</span>
+          </div>
+          <div class="kpi-num" id="stat-block-status">정책 활성</div>
+          <div class="kpi-foot">주소록(contacts) 원천 거절</div>
         </div>
       </section>
 
-      <!-- 오른쪽 열: 2단계 택시 호출 + 3단계 알림 기록 -->
-      <div class="col-stack">
-        <section class="card" id="section-taxi">
-          <span class="section-badge">2단계 · 할머니 폰 시험</span>
-          <h2>할머니 택시 호출 시험</h2>
-          <p class="card-desc">
-            할머니가 택시 부르기 버튼을 누른 상황을 시험합니다. <strong>현재 알림 받는 중인 가족에게만</strong> 가짜 알림이 기록돼요.
-          </p>
-
-          <div id="recipient-preview" class="recipient-preview">
-            지금 동의한 가족을 확인하는 중...
-          </div>
-
-          <div class="field" style="margin-bottom: 10px;">
-            <label for="input-caller-note">간단한 메모 (선택 · 비워 둬도 됨)</label>
-            <input
-              type="text"
-              id="input-caller-note"
-              class="input-text"
-              maxlength="100"
-              value="전남 광역이동지원센터 호출"
-              placeholder="예: 전남 광역이동지원센터 호출"
-            >
-          </div>
-
-          <div class="taxi-btn-grid">
-            <button type="button" class="taxi-big-btn hospital" id="btn-call-hospital">
-              <span class="taxi-emoji">🏥</span>
-              <span class="taxi-btn-label">병원 갈 때 택시 부르기</span>
-              <span class="taxi-btn-sub">동의한 가족에게 가짜 알림 전송</span>
-            </button>
-            <button type="button" class="taxi-big-btn home" id="btn-call-home">
-              <span class="taxi-emoji">🏠</span>
-              <span class="taxi-btn-label">집에 올 때 택시 부르기</span>
-              <span class="taxi-btn-sub">동의한 가족에게 가짜 알림 전송</span>
-            </button>
-          </div>
-
-          <!-- 호출 즉시 결과 배너 (원칙 1 & 9) -->
-          <div id="notify-feedback" class="inline-feedback" role="status"></div>
-        </section>
-
-        <section class="card" id="section-logs">
-          <div class="subhead-row" style="margin-bottom: 6px;">
-            <div>
-              <span class="section-badge">3단계 · 발송 확인</span>
-              <h2>보낸 가짜 알림 기록</h2>
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-logs">
-              새로 고침
-            </button>
-          </div>
-          <p class="card-desc" style="margin-bottom: 14px;">
-            가장 최근에 보낸 가짜 알림부터 보입니다. 개인정보 보호를 위해 가운데 4자리는 항상 <code>****</code>로 가려집니다.
-          </p>
-
-          <div id="log-list" class="log-list">
-            <div class="empty-box">알림 기록을 불러오는 중...</div>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <!-- 하단 도움말 & 연락처 수첩 차단 시연 (원칙 10: 도움말과 문서화) -->
-    <section class="privacy-card" id="section-privacy">
-      <div class="privacy-grid">
-        <details class="privacy-details">
-          <summary>
-            <span>🔒 개인정보 보호 원칙 4가지 (눌러서 자세히 보기)</span>
-            <span class="summary-hint">펼치기 / 접기</span>
-          </summary>
-          <ul class="rule-list">
-            <li><strong>100% 무료 모의 발송</strong>: 실제 문자를 보내지 않고 화면과 로컬 기록에만 남겨 요금이 들지 않습니다.</li>
-            <li><strong>동의한 동안만 번호 보관</strong>: 동의 없이 이름만 등록하면 휴대폰 번호를 서버에 아예 저장하지 않습니다.</li>
-            <li><strong>동의 취소 즉시 번호 삭제</strong>: 가족 카드에서 '동의 취소'를 누르면 DB의 전화번호가 그 자리에서 즉시 지워집니다.</li>
-            <li><strong>할머니 폰 연락처 수첩 원천 차단</strong>: 할머니 앱이 실수로 주소록(<code>contacts</code>)을 함께 보내도 서버가 <code>422</code>로 요청 자체를 거절합니다.</li>
-          </ul>
-        </details>
-
-        <div class="block-test-box">
-          <h3 class="block-test-title">🛡️ 개인정보 차단 규칙 직접 시험</h3>
-          <p class="block-test-desc">
-            할머니 폰의 연락처 수첩을 몰래 함께 보내면 서버가 어떻게 막는지 버튼 한 번으로 시험해 보세요.
-          </p>
-          <button type="button" class="btn btn-secondary" id="btn-test-contact-block">
-            🛡️ 할머니 폰 연락처 수첩 차단(422) 직접 시험해 보기
-          </button>
-          <div id="block-test-feedback" class="inline-feedback" role="status"></div>
+      <!-- 1분 따라 해 보기 4단계 체크리스트 -->
+      <section class="guide-bar" aria-label="1분 따라 해 보기 체크리스트">
+        <div class="guide-head">
+          <h2 class="guide-title">1분 따라 해 보기 — 아래 4단계를 순서대로 눌러 보세요</h2>
+          <span class="guide-progress-text" id="guide-progress-text">0 / 4 완료</span>
         </div>
-      </div>
-    </section>
+        <div class="checklist">
+          <button type="button" class="check-step active" id="check-step-1" data-scroll-target="section-family">
+            <span class="step-circle" id="step-icon-1">1</span>
+            <span>
+              <span class="step-text-main">가족 등록 (동의)</span>
+              <span class="step-text-sub">예시 버튼으로 가짜 번호 등록</span>
+            </span>
+          </button>
+          <button type="button" class="check-step" id="check-step-2" data-scroll-target="section-taxi">
+            <span class="step-circle" id="step-icon-2">2</span>
+            <span>
+              <span class="step-text-main">택시 호출 시험</span>
+              <span class="step-text-sub">병원 갈 때 / 집에 올 때 클릭</span>
+            </span>
+          </button>
+          <button type="button" class="check-step" id="check-step-3" data-scroll-target="family-list-anchor">
+            <span class="step-circle" id="step-icon-3">3</span>
+            <span>
+              <span class="step-text-main">동의 취소 (번호 삭제)</span>
+              <span class="step-text-sub">가족 카드에서 번호 즉시 삭제</span>
+            </span>
+          </button>
+          <button type="button" class="check-step" id="check-step-4" data-scroll-target="section-taxi">
+            <span class="step-circle" id="step-icon-4">4</span>
+            <span>
+              <span class="step-text-main">취소 후 다시 호출</span>
+              <span class="step-text-sub">알림이 안 가는 것(0건) 확인</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 메인 2컬럼 영역 -->
+      <section class="main-grid">
+        <!-- 왼쪽: 1단계 가족 등록 및 동의 목록 -->
+        <section class="card" id="section-family">
+          <div class="card-head">
+            <div>
+              <span class="section-badge">1단계 · 가족 화면</span>
+              <h2>가족 등록·동의 관리</h2>
+              <p class="card-desc">
+                알림을 받고 싶은 가족 본인이 직접 호칭과 번호를 등록합니다. <strong>동의하지 않으면 번호를 저장하지 않아요.</strong>
+              </p>
+            </div>
+            <span class="endpoint-tag">POST /families</span>
+          </div>
+
+          <div class="quick-fill-bar">
+            <span class="quick-fill-label">빠른 예시 채우기:</span>
+            <button type="button" class="btn btn-chip" id="btn-fill-daughter">✨ 둘째 딸(동의) 넣기</button>
+            <button type="button" class="btn btn-chip" id="btn-fill-neighbor">✨ 이웃(미동의) 넣기</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-form">입력 초기화</button>
+          </div>
+
+          <form id="family-form" novalidate>
+            <div class="field">
+              <label for="input-name">가족 호칭</label>
+              <input
+                type="text"
+                id="input-name"
+                class="input-text"
+                maxlength="30"
+                placeholder="예: 둘째 딸, 큰아들"
+                autocomplete="off"
+              >
+              <div class="field-hint" id="hint-name">누구에게 알림을 보내는지 알아보기 쉬운 이름을 적어 주세요.</div>
+            </div>
+
+            <div class="field">
+              <label>알림 받기 동의 여부</label>
+              <div class="consent-choice-grid">
+                <label class="choice-card selected-yes" id="card-consent-yes">
+                  <input type="radio" name="consent" value="true" id="radio-consent-yes" checked>
+                  <span>
+                    <span class="choice-title">알림 받기에 동의</span>
+                    <span class="choice-sub">휴대폰 번호를 저장하고 알림을 받아요</span>
+                  </span>
+                </label>
+                <label class="choice-card" id="card-consent-no">
+                  <input type="radio" name="consent" value="false" id="radio-consent-no">
+                  <span>
+                    <span class="choice-title">동의 없이 이름만</span>
+                    <span class="choice-sub">번호를 저장하지 않고 알림도 안 가요</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field" id="phone-field-wrap">
+              <label for="input-phone">휴대폰 번호 (시험용 가짜 번호 권장)</label>
+              <input
+                type="tel"
+                id="input-phone"
+                class="input-text mono"
+                maxlength="13"
+                inputmode="numeric"
+                placeholder="예: 010-0000-0001"
+                autocomplete="off"
+              >
+              <div class="field-hint" id="hint-phone">
+                숫자만 입력해도 하이픈(-)이 자동으로 붙습니다. 시험할 때는 가짜 번호(010-0000-0001)를 써 주세요.
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btn-submit-family">동의하고 가족 등록하기</button>
+            </div>
+
+            <div id="family-feedback" class="inline-feedback" role="status"></div>
+          </form>
+
+          <div class="divider" id="family-list-anchor"></div>
+
+          <div class="subhead-row">
+            <h3>등록된 가족 목록 (<span id="family-list-count">0</span>명)</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-families">새로 고침</button>
+          </div>
+
+          <div id="family-list" class="family-list">
+            <div class="empty-box">등록된 가족을 불러오는 중...</div>
+          </div>
+        </section>
+
+        <!-- 오른쪽: 2단계 택시 호출 + 3단계 실시간 알림 타임라인 -->
+        <div class="col-stack">
+          <section class="card" id="section-taxi">
+            <div class="card-head">
+              <div>
+                <span class="section-badge">2단계 · 할머니 폰 시험</span>
+                <h2>할머니 택시 호출 시험</h2>
+                <p class="card-desc">
+                  할머니가 택시 부르기 버튼을 누른 상황을 시험합니다. <strong>현재 알림 받는 중인 가족에게만</strong> 가짜 알림이 기록돼요.
+                </p>
+              </div>
+              <span class="endpoint-tag">POST /notify</span>
+            </div>
+
+            <div id="recipient-preview" class="recipient-preview">
+              지금 동의한 가족을 확인하는 중...
+            </div>
+
+            <div class="field" style="margin-bottom: 10px;">
+              <label for="input-caller-note">간단한 메모 (선택 · 비워 둬도 됨)</label>
+              <input
+                type="text"
+                id="input-caller-note"
+                class="input-text"
+                maxlength="100"
+                value="전남 광역이동지원센터 호출"
+                placeholder="예: 전남 광역이동지원센터 호출"
+              >
+            </div>
+
+            <div class="taxi-btn-grid">
+              <button type="button" class="taxi-big-btn hospital" id="btn-call-hospital">
+                <span class="tile-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 6v12M6 12h12"></path>
+                    <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                  </svg>
+                </span>
+                <span>
+                  <span class="taxi-btn-label">병원 갈 때 택시 부르기</span>
+                  <span class="taxi-btn-sub">동의한 가족에게 가짜 알림 전송</span>
+                </span>
+              </button>
+
+              <button type="button" class="taxi-big-btn home" id="btn-call-home">
+                <span class="tile-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+                    <path d="M5 9.5V20h14V9.5"></path>
+                  </svg>
+                </span>
+                <span>
+                  <span class="taxi-btn-label">집에 올 때 택시 부르기</span>
+                  <span class="taxi-btn-sub">동의한 가족에게 가짜 알림 전송</span>
+                </span>
+              </button>
+            </div>
+
+            <div id="notify-feedback" class="inline-feedback" role="status"></div>
+          </section>
+
+          <section class="card" id="section-logs">
+            <div class="card-head">
+              <div>
+                <span class="section-badge">3단계 · 발송 확인</span>
+                <h2>보낸 가짜 알림 기록</h2>
+                <p class="card-desc">
+                  가장 최근에 보낸 가짜 알림부터 보입니다. 개인정보 보호를 위해 가운데 4자리는 항상 <code>****</code>로 가려집니다.
+                </p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-logs">새로 고침</button>
+            </div>
+
+            <div id="log-list" class="log-list">
+              <div class="empty-box">알림 기록을 불러오는 중...</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 하단 도움말 & 연락처 수첩 차단 시연 (원칙 10) -->
+      <section class="privacy-card" id="section-privacy">
+        <div class="privacy-grid">
+          <details class="privacy-details">
+            <summary>
+              <span>🔒 개인정보 보호 원칙 4가지 (눌러서 자세히 보기)</span>
+              <span class="summary-hint">펼치기 / 접기</span>
+            </summary>
+            <ul class="rule-list">
+              <li><strong>100% 무료 모의 발송</strong>: 실제 문자를 보내지 않고 화면과 로컬 기록에만 남겨 요금이 들지 않습니다.</li>
+              <li><strong>동의한 동안만 번호 보관</strong>: 동의 없이 이름만 등록하면 휴대폰 번호를 서버에 아예 저장하지 않습니다.</li>
+              <li><strong>동의 취소 즉시 번호 삭제</strong>: 가족 카드에서 '동의 취소'를 누르면 DB의 전화번호가 그 자리에서 즉시 지워집니다.</li>
+              <li><strong>할머니 폰 연락처 수첩 원천 차단</strong>: 할머니 앱이 실수로 주소록(<code>contacts</code>)을 함께 보내도 서버가 <code>422</code>로 요청 자체를 거절합니다.</li>
+            </ul>
+          </details>
+
+          <div class="block-test-box">
+            <h3 class="block-test-title">🛡️ 개인정보 차단 규칙 직접 시험</h3>
+            <p class="block-test-desc">
+              할머니 폰의 연락처 수첩을 몰래 함께 보내면 서버가 어떻게 막는지 버튼 한 번으로 시험해 보세요.
+            </p>
+            <button type="button" class="btn btn-danger-outline" id="btn-test-contact-block">
+              🛡️ 할머니 폰 연락처 수첩 차단(422) 직접 시험해 보기
+            </button>
+            <div id="block-test-feedback" class="inline-feedback" role="status"></div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script>
@@ -1365,15 +1651,21 @@ def render_easy_web_ui_html() -> str:
         didNotifyWithRecipients: false,
         didRevoke: false,
         didNotifyAfterRevoke: false,
+        blockedTestCount: 0,
       };
 
       const el = {
         toastRegion: document.getElementById('toast-region'),
         serverDot: document.getElementById('server-dot'),
         serverText: document.getElementById('server-text'),
+        kpiServerText: document.getElementById('kpi-server-text'),
+        kpiHealthBadge: document.getElementById('kpi-health-badge'),
         statConsented: document.getElementById('stat-consented'),
         statTotalFamilies: document.getElementById('stat-total-families'),
         statLogs: document.getElementById('stat-logs'),
+        statBlockStatus: document.getElementById('stat-block-status'),
+        navFamilyCount: document.getElementById('nav-family-count'),
+        navLogCount: document.getElementById('nav-log-count'),
         guideProgressText: document.getElementById('guide-progress-text'),
         form: document.getElementById('family-form'),
         inputName: document.getElementById('input-name'),
@@ -1440,7 +1732,6 @@ def render_easy_web_ui_html() -> str:
         return { ok: true, empty: false, msg: '✓ 올바른 휴대폰 번호 형식입니다.' };
       }
 
-      // 이미 동의 중인 가족 번호와 겹치지 않는 다음 가짜 번호 추천 (원칙 5: 오류 예방)
       function recommendNextFakePhone() {
         const usedTails = new Set();
         state.families.forEach((f) => {
@@ -1503,7 +1794,6 @@ def render_easy_web_ui_html() -> str:
         container.innerHTML = '';
       }
 
-      // 서버 오류를 쉬운 말과 다음 행동으로 변환 (원칙 9: 오류 인식·진단·복구)
       function diagnoseApiError(statusCode, data, context) {
         if (statusCode === 409) {
           const nextFake = recommendNextFakePhone();
@@ -1616,6 +1906,8 @@ def render_easy_web_ui_html() -> str:
         el.statTotalFamilies.textContent = `전체 등록 ${state.families.length}명`;
         el.statLogs.textContent = String(state.logs.length);
         el.familyListCount.textContent = String(state.families.length);
+        if (el.navFamilyCount) el.navFamilyCount.textContent = String(state.families.length);
+        if (el.navLogCount) el.navLogCount.textContent = String(state.logs.length);
 
         if (consentedList.length > 0) {
           const names = consentedList.map((f) => f.name).join(', ');
@@ -1649,7 +1941,7 @@ def render_easy_web_ui_html() -> str:
           if (fam.status === 'consented') {
             badgeClass = 'badge-consented';
             badgeLabel = '알림 받는 중';
-            phoneDesc = `${fam.masked_phone || '010-****-****'} (가운데 자리 가림)`;
+            phoneDesc = fam.masked_phone || '010-****-****';
             timeDesc = `동의 ${formatKstTime(fam.consented_at || fam.created_at)}`;
           } else if (fam.status === 'revoked') {
             badgeClass = 'badge-revoked';
@@ -1673,7 +1965,7 @@ def render_easy_web_ui_html() -> str:
           } else {
             const btnText = fam.status === 'revoked' ? '다시 알림 켜기 (동의)' : '알림 동의하고 번호 등록';
             actionButtons = `
-              <button type="button" class="btn btn-primary btn-sm" data-open-consent="${fam.id}">
+              <button type="button" class="btn btn-emerald btn-sm" data-open-consent="${fam.id}">
                 ${btnText}
               </button>
             `;
@@ -1703,8 +1995,8 @@ def render_easy_web_ui_html() -> str:
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                   <input
                     type="tel"
-                    class="input-text"
-                    style="max-width:220px; padding:8px 11px; font-size:14px;"
+                    class="input-text mono"
+                    style="max-width:210px; padding:7px 10px; font-size:13.5px;"
                     maxlength="13"
                     inputmode="numeric"
                     id="reconsent-phone-${fam.id}"
@@ -1727,17 +2019,19 @@ def render_easy_web_ui_html() -> str:
 
           return `
             <article class="family-item ${isHighlighted ? 'highlight' : ''}" data-family-id="${fam.id}">
-              <div class="family-top">
-                <div class="family-name-group">
-                  <span class="family-name">${escapeHtml(fam.name)}</span>
-                  <span class="badge ${badgeClass}">${badgeLabel}</span>
+              <div class="family-row-main">
+                <div class="family-identity">
+                  <div class="family-name-group">
+                    <span class="family-name">${escapeHtml(fam.name)}</span>
+                    <span class="badge ${badgeClass}">${badgeLabel}</span>
+                  </div>
+                  <div class="family-meta">
+                    <span class="mono-num">${escapeHtml(phoneDesc)}</span>
+                    <span>${escapeHtml(timeDesc)}</span>
+                  </div>
                 </div>
-                <span class="log-time">${escapeHtml(timeDesc)}</span>
+                <div>${actionButtons}</div>
               </div>
-              <div class="family-meta">
-                <span>📱 ${escapeHtml(phoneDesc)}</span>
-              </div>
-              <div class="family-actions">${actionButtons}</div>
               ${inlinePanel}
             </article>
           `;
@@ -1749,7 +2043,7 @@ def render_easy_web_ui_html() -> str:
           el.logList.innerHTML = `
             <div class="empty-box">
               아직 보낸 알림 기록이 없습니다.<br>
-              위에서 <strong>🏥 병원 갈 때 택시 부르기</strong> 버튼을 눌러 보세요!
+              위에서 <strong>병원 갈 때 택시 부르기</strong> 버튼을 눌러 보세요!
             </div>
           `;
           return;
@@ -1758,23 +2052,26 @@ def render_easy_web_ui_html() -> str:
         el.logList.innerHTML = state.logs.map((item, idx) => {
           const isHospital = item.direction === 'to_hospital';
           const dirBadge = isHospital
-            ? '<span class="badge badge-hospital">🏥 병원 갈 때</span>'
-            : '<span class="badge badge-home">🏠 집에 올 때</span>';
+            ? '<span class="badge badge-hospital">병원 갈 때</span>'
+            : '<span class="badge badge-home">집에 올 때</span>';
 
           return `
             <article class="log-item ${idx === 0 ? 'newest' : ''}">
-              <div class="log-top">
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  ${dirBadge}
-                  <span class="log-who">${escapeHtml(item.family_name)}</span>
-                  <span class="log-time">${escapeHtml(item.masked_phone)}</span>
+              <span class="tl-dot ${isHospital ? '' : 'amber'}"></span>
+              <div>
+                <div class="log-top">
+                  <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                    <span class="log-who">${escapeHtml(item.family_name)}</span>
+                    <span class="mono-num">${escapeHtml(item.masked_phone)}</span>
+                    ${dirBadge}
+                  </div>
+                  <span class="log-time">${escapeHtml(formatKstTime(item.sent_at))}</span>
                 </div>
-                <span class="log-time">${escapeHtml(formatKstTime(item.sent_at))}</span>
-              </div>
-              <p class="log-msg">${escapeHtml(item.message)}</p>
-              <div class="log-foot">
-                <span>📩 가짜 문자 (실제 발송 안 됨)</span>
-                <span>기록 번호 #${escapeHtml(item.id)}</span>
+                <p class="log-msg">${escapeHtml(item.message)}</p>
+                <div class="log-foot">
+                  <span>가짜 문자 (실제 발송 안 됨)</span>
+                  <span>기록 #${escapeHtml(item.id)}</span>
+                </div>
               </div>
             </article>
           `;
@@ -1786,11 +2083,16 @@ def render_easy_web_ui_html() -> str:
           const res = await fetch('/health');
           if (!res.ok) throw new Error('health not ok');
           const data = await res.json();
+          const ok = data.status === 'ok';
           el.serverDot.classList.remove('offline');
-          el.serverText.textContent = data.status === 'ok' ? '정상 작동 중' : '확인 필요';
+          el.serverText.textContent = ok ? '서버 정상 작동 중' : '확인 필요';
+          el.kpiServerText.textContent = ok ? '정상 가동' : '확인 필요';
+          el.kpiHealthBadge.textContent = ok ? '200 OK' : 'CHECK';
         } catch (_) {
           el.serverDot.classList.add('offline');
           el.serverText.textContent = '연결 끊김';
+          el.kpiServerText.textContent = '연결 끊김';
+          el.kpiHealthBadge.textContent = 'OFFLINE';
         }
       }
 
@@ -1816,7 +2118,6 @@ def render_easy_web_ui_html() -> str:
         }
       }
 
-      // 1단계: 가족 등록 처리
       el.form.addEventListener('submit', async (evt) => {
         evt.preventDefault();
         hideInlineFeedback(el.familyFeedback);
@@ -1924,7 +2225,6 @@ def render_easy_web_ui_html() -> str:
         }
       });
 
-      // 원클릭 복구 버튼 (오류 박스 내부)
       el.familyFeedback.addEventListener('click', (evt) => {
         const fixBtn = evt.target.closest('[data-quick-fix-phone]');
         if (!fixBtn) return;
@@ -1938,7 +2238,6 @@ def render_easy_web_ui_html() -> str:
         showToast(`가짜 번호 ${nextPhone}으로 바꿨어요. 등록 버튼을 눌러 주세요!`, 'info');
       });
 
-      // 가족 카드 내부 버튼 (동의 취소 / 다시 켜기 / 확인 / 돌아가기)
       el.familyList.addEventListener('click', async (evt) => {
         const openRevoke = evt.target.closest('[data-open-revoke]');
         if (openRevoke) {
@@ -2049,14 +2348,12 @@ def render_easy_web_ui_html() -> str:
         }
       });
 
-      // 인라인 재동의 번호 자동 하이픈
       el.familyList.addEventListener('input', (evt) => {
         if (evt.target && evt.target.id && evt.target.id.startsWith('reconsent-phone-')) {
           evt.target.value = formatPhoneDigits(evt.target.value);
         }
       });
 
-      // 2단계: 할머니 택시 호출 시험
       async function triggerTaxiCall(direction) {
         const noteVal = el.inputCallerNote.value.trim();
         const body = noteVal ? { direction, caller_note: noteVal } : { direction };
@@ -2124,7 +2421,6 @@ def render_easy_web_ui_html() -> str:
       el.btnCallHospital.addEventListener('click', () => triggerTaxiCall('to_hospital'));
       el.btnCallHome.addEventListener('click', () => triggerTaxiCall('to_home'));
 
-      // 10원칙: 할머니 폰 연락처 수첩 차단(422) 원클릭 시험
       el.btnTestContactBlock.addEventListener('click', async () => {
         el.btnTestContactBlock.disabled = true;
         const prevText = el.btnTestContactBlock.textContent;
@@ -2142,6 +2438,10 @@ def render_easy_web_ui_html() -> str:
           const data = await res.json().catch(() => ({}));
 
           if (res.status === 422) {
+            state.blockedTestCount += 1;
+            if (el.statBlockStatus) {
+              el.statBlockStatus.textContent = `${state.blockedTestCount}건 차단됨`;
+            }
             const serverMsg = Array.isArray(data?.detail) && data.detail[0]?.msg
               ? data.detail[0].msg
               : '허용되지 않은 연락처 수첩 항목이 차단되었습니다.';
@@ -2172,7 +2472,6 @@ def render_easy_web_ui_html() -> str:
         }
       });
 
-      // 원클릭 예시 채우기 & 초기화 (원칙 3, 5, 7)
       el.btnFillDaughter.addEventListener('click', () => {
         hideInlineFeedback(el.familyFeedback);
         el.inputName.value = recommendNextDaughterName();
@@ -2202,7 +2501,6 @@ def render_easy_web_ui_html() -> str:
         showToast('입력 칸을 처음 상태로 비웠어요.', 'info');
       });
 
-      // 입력 실시간 포맷 & 안내
       el.inputName.addEventListener('input', () => {
         if (el.inputName.value.trim()) {
           el.inputName.classList.remove('is-invalid');
@@ -2237,7 +2535,6 @@ def render_easy_web_ui_html() -> str:
         showToast('알림 기록을 새로 불러왔어요.', 'info');
       });
 
-      // 체크리스트 클릭 시 해당 섹션으로 부드럽게 이동
       document.querySelectorAll('[data-scroll-target]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.getAttribute('data-scroll-target');
@@ -2248,7 +2545,6 @@ def render_easy_web_ui_html() -> str:
         });
       });
 
-      // 초기 로드
       syncConsentUi();
       fetchHealth();
       refreshAll();
