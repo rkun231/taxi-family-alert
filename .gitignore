@@ -1,0 +1,25 @@
+# Python 가상환경 및 캐시
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 로컬 SQLite 데이터베이스 (실행 시 자동 생성, 가족 번호 등 데이터 보호)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# 비밀값·환경 변수 파일 (절대 올리지 않음)
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+credentials.json
+
+# OS·에디터 임시 파일
+.DS_Store
+Thumbs.db
