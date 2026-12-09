@@ -350,6 +350,9 @@ def test_easy_web_ui_root_and_docs_backlink(tmp_path: Path) -> None:
         "집에 올 때 택시 부르기",
         "보낸 가짜 알림 기록",
         "할머니 폰 연락처 수첩 차단(422) 직접 시험해 보기",
+        "btn-theme-toggle",
+        "다크 모드",
+        "data-theme",
         "/docs",
     ):
         assert expected in html

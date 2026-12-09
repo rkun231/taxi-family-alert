@@ -21,6 +21,9 @@ JSON이나 HTTP·`family_id`를 몰라도 누구나 10초 안에 이해하고 �
 ### 3) 동의 취소(번호 즉시 삭제) · 재호출 0건 · 연락처 수첩 차단(422) 시연
 ![동의 취소 후 재호출 0건 및 422 수첩 차단 시연 화면](docs-screenshots/06-easy-ui-revoked-complete-and-422.png)
 
+### 4) 다크 모드 전환 (`🌙 다크 모드` / `☀️ 라이트 모드`, 새로고침 유지)
+![다크 모드 전환 화면](docs-screenshots/08-easy-ui-dark-mode.png)
+
 <details>
 <summary><strong>개발자·면접관용 한글 API 문서 (<code>/docs</code>) 화면 보기</strong></summary>
 
@@ -229,7 +232,7 @@ python -m venv .venv
 | 11 | `test_list_families_masks_phone_and_never_exposes_raw_number` | `GET /families` 최신순 목록 조회 및 원문 전화번호 비노출·마스킹(`010-****-0001`) 검증 | 통과 |
 | 12 | `test_easy_web_ui_root_and_docs_backlink` | `GET /` 닐슨 10원칙 한글 체험 화면(외부 CDN 없음) 렌더링 및 `/docs`의 `/` 바로가기 링크 포함 확인 | 통과 |
 
-- **실화면 브라우저 검증 (2026-12-09 모던 라이트 옵스 리뉴얼)**: `%TEMP%` 임시 DB + 8010 임시 포트로 서버를 띄워 헤드리스 Microsoft Edge(CDP)에서 `GET /` 초기 화면 → 동의 등록 → 미동의 등록 → 병원 택시 호출·타임라인 기록 확인 → 동의 취소(번호 즉시 삭제) → 재호출 0건 및 4단계 완료 → 개인정보 원칙 펼치기 + 연락처 수첩 차단(422) 원클릭 시연 → 재동의까지 클릭 시나리오 전 구간을 JS 오류 0건으로 통과하고 최신 캡처 3장(`docs-screenshots\04~06`)을 갱신한 뒤 8010 서버와 임시 DB를 종료·정리했습니다.
+- **실화면 브라우저 검증 (2026-12-09 모던 라이트 옵스 + 다크/라이트 전환 리뉴얼)**: `%TEMP%` 임시 DB + 8010 임시 포트로 서버를 띄워 헤드리스 Microsoft Edge(CDP)에서 `GET /` 초기 화면 → 동의 등록 → 미동의 등록 → 병원 택시 호출·타임라인 기록 확인 → 동의 취소(번호 즉시 삭제) → 재호출 0건 및 4단계 완료 → 개인정보 원칙 펼치기 + 연락처 수첩 차단(422) 원클릭 시연 → 다크 모드 전환·`localStorage` 새로고침 유지·라이트 복귀 → 재동의까지 클릭 시나리오 전 구간을 JS 오류 0건으로 통과하고 최신 캡처 4장(`docs-screenshots\04~06`, `08`)을 갱신한 뒤 8010 서버와 임시 DB를 종료·정리했습니다.
 - **기존 앱 보존 확인**: `repos\Taxi-helper` 미수정, `data\alerts.db` 및 8000번 포트 미접촉.
 
 ---

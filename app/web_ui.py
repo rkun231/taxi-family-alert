@@ -15,6 +15,15 @@ def render_easy_web_ui_html() -> str:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>병원택시 가족 알림 체험관 — 모던 라이트 옵스 콘솔</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('taxi-ui-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
       --bg-app: #f8fafc;
@@ -50,6 +59,185 @@ def render_easy_web_ui_html() -> str:
       --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
       --font-sans: "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
       --font-mono: "Cascadia Mono", "Consolas", "D2Coding", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #090d16;
+      --bg-sidebar: #0c1220;
+      --bg-card: #0f1624;
+      --bg-subtle: #141d2e;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --ink: #2563eb;
+      --ink-hover: #3b82f6;
+      --blue: #60a5fa;
+      --blue-hover: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.36);
+      --emerald: #10b981;
+      --emerald-dark: #6ee7b7;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --emerald-border: rgba(16, 185, 129, 0.34);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.34);
+      --rose: #fb7185;
+      --rose-hover: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.34);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(900px 420px at 18% -8%, rgba(59, 130, 246, 0.11), transparent 60%),
+        radial-gradient(700px 340px at 88% -8%, rgba(16, 185, 129, 0.08), transparent 60%),
+        var(--bg-app);
+    }
+
+    html[data-theme="dark"] .brand-icon {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(59, 130, 246, 0.32));
+      border: 1px solid var(--border-strong);
+    }
+
+    html[data-theme="dark"] .nav-item:hover:not(.active) {
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    html[data-theme="dark"] .sidebar-status,
+    html[data-theme="dark"] .check-step,
+    html[data-theme="dark"] .quick-fill-bar,
+    html[data-theme="dark"] .choice-card,
+    html[data-theme="dark"] .family-item,
+    html[data-theme="dark"] .log-item,
+    html[data-theme="dark"] .empty-box,
+    html[data-theme="dark"] .block-test-box {
+      background: #141d2e;
+    }
+
+    html[data-theme="dark"] .check-step.active,
+    html[data-theme="dark"] .family-item.highlight,
+    html[data-theme="dark"] .log-item.newest {
+      background: rgba(37, 99, 235, 0.16);
+      border-color: var(--blue-border);
+    }
+
+    html[data-theme="dark"] .check-step.done,
+    html[data-theme="dark"] .choice-card.selected-yes {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    html[data-theme="dark"] .step-circle {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    html[data-theme="dark"] .btn,
+    html[data-theme="dark"] .btn-secondary {
+      background: #141d2e;
+      color: #e2e8f0;
+      border-color: var(--border-strong);
+    }
+
+    html[data-theme="dark"] .btn:hover:not(:disabled),
+    html[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
+      background: #1c2840;
+      border-color: #64748b;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    html[data-theme="dark"] .btn-chip {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: #93c5fd;
+    }
+
+    html[data-theme="dark"] .btn-danger-outline {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: #fda4af;
+    }
+
+    html[data-theme="dark"] .btn-danger-outline:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.24);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .btn-emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    html[data-theme="dark"] .input-text,
+    html[data-theme="dark"] .log-msg,
+    html[data-theme="dark"] .inline-panel {
+      background: #0b111d;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    html[data-theme="dark"] .inline-panel.danger {
+      background: rgba(136, 19, 55, 0.24);
+      border-color: var(--rose-border);
+    }
+
+    html[data-theme="dark"] .input-text:disabled {
+      background: #111827;
+      color: #64748b;
+    }
+
+    html[data-theme="dark"] .taxi-big-btn.hospital {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.34), rgba(29, 78, 216, 0.56));
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #eff6ff;
+    }
+
+    html[data-theme="dark"] .taxi-big-btn.home {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.26), rgba(180, 83, 9, 0.44));
+      border-color: rgba(251, 191, 36, 0.50);
+      color: #fffbeb;
+      box-shadow: none;
+    }
+
+    html[data-theme="dark"] .taxi-big-btn.home .tile-icon {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fcd34d;
+    }
+
+    html[data-theme="dark"] .inline-feedback.success {
+      background: rgba(16, 185, 129, 0.14);
+      color: #a7f3d0;
+    }
+
+    html[data-theme="dark"] .inline-feedback.info {
+      background: rgba(59, 130, 246, 0.15);
+      color: #bfdbfe;
+    }
+
+    html[data-theme="dark"] .inline-feedback.error {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fecdd3;
+    }
+
+    html[data-theme="dark"] .toast {
+      background: #1e293b;
+      border: 1px solid var(--border-strong);
+      border-left-width: 4px;
     }
 
     * { box-sizing: border-box; }
@@ -273,8 +461,13 @@ def render_easy_web_ui_html() -> str:
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .header-actions .btn {
+      padding: 7px 11px;
+      font-size: 12.5px;
     }
 
     /* 버튼 공통 (원칙 4: 일관성과 표준) */
@@ -1355,6 +1548,7 @@ def render_easy_web_ui_html() -> str:
           </p>
         </div>
         <div class="header-actions">
+          <button type="button" class="btn" id="btn-theme-toggle" aria-pressed="false" title="다크 모드와 라이트 모드를 전환합니다">🌙 다크 모드</button>
           <a href="#section-privacy" class="btn btn-danger-outline">개인정보 422 차단 시험</a>
           <a href="/docs" class="btn" title="개발자·면접관용 API 명세 및 테스트 화면으로 이동">개발자용 API 문서 (/docs) ↗</a>
         </div>
@@ -1693,7 +1887,27 @@ def render_easy_web_ui_html() -> str:
         btnRefreshLogs: document.getElementById('btn-refresh-logs'),
         btnTestContactBlock: document.getElementById('btn-test-contact-block'),
         blockTestFeedback: document.getElementById('block-test-feedback'),
+        btnThemeToggle: document.getElementById('btn-theme-toggle'),
       };
+
+      function applyTheme(theme, announce) {
+        const isDark = theme === 'dark';
+        if (isDark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('taxi-ui-theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+        if (el.btnThemeToggle) {
+          el.btnThemeToggle.textContent = isDark ? '☀️ 라이트 모드' : '🌙 다크 모드';
+          el.btnThemeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+        if (announce) {
+          showToast(isDark ? '🌙 다크 모드로 바꿨어요.' : '☀️ 라이트 모드로 바꿨어요.', 'info');
+        }
+      }
 
       function escapeHtml(text) {
         return String(text ?? '')
@@ -2545,6 +2759,14 @@ def render_easy_web_ui_html() -> str:
         });
       });
 
+      if (el.btnThemeToggle) {
+        el.btnThemeToggle.addEventListener('click', () => {
+          const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          applyTheme(isCurrentlyDark ? 'light' : 'dark', true);
+        });
+      }
+
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
       syncConsentUi();
       fetchHealth();
       refreshAll();
